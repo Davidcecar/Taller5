@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="tabla con productos y especificaciones">
+    <meta name="Author" content="David Esteban Arrieta Fernandez">
+    <script src="../js/utilidades.js"></script>
+    <title>pagina 3</title>
+</head>
+<body>
+    <script>
+        var h1 = crearElementoTexto("h1", "Productos y Especificaciones");
+        h1.classList.add("titulo");
+        adicionarElementoABODY(h1);
+
+        var tabla = crearElemento("table");
+        tabla.setAttribute("border", "1");
+        tabla.setAttribute("cellpadding", "10");
+        tabla.setAttribute("cellspacing", "0");
+        tabla.setAttribute("width", "100%");
+
+        var filaCabecera = crearElemento("tr");
+        var columnas = ["Producto", "Imagen", "Descripción", "Características", "Especificaciones"];
+        for (var i = 0; i < columnas.length; i++) {
+            var th = crearElementoTexto("th", columnas[i]);
+            adicionarElementoAContenedor(filaCabecera, th);
+        }
+        adicionarElementoAContenedor(tabla, filaCabecera);
+
+        var listaProductos = [
+            {
+                nombre: "Smartphone X",
+                imagenUrl: "../img/telefono.webp",
+                descPrincipal: "El Smartphone X es un dispositivo de alta gama que ofrece lo último en tecnología móvil.",
+                descItems: ["Procesador de última generación", "Pantalla OLED de 6.5 pulgadas", "Batería de larga duración"],
+                caracteristicas: ["Cámara de 108 MP", "Reconocimiento facial", "Resistencia al agua y al polvo"],
+                especificaciones: ["RAM: 8 GB", "Almacenamiento: 256 GB", "SO: Android 11"]
+            },
+            {
+                nombre: "Laptop Pro",
+                imagenUrl: "../img/computador.jpeg",
+                descPrincipal: "La Laptop Pro es perfecta para profesionales que necesitan un equipo potente y portátil.",
+                descItems: ["Procesador Intel Core i7", "16 GB de RAM", "SSD de 512 GB"],
+                caracteristicas: ["Pantalla 4K UHD", "Teclado retroiluminado", "Batería de 10 horas"],
+                especificaciones: ["SSD: 512 GB", "Peso: 1.5 kg", "Duración de la batería: 10 horas"]
+            },
+            {
+                nombre: "Tablet Z",
+                imagenUrl: "../img/tableta.avif",
+                descPrincipal: "La Tablet Z es ideal para entretenimiento y productividad en movimiento.",
+                descItems: ["Pantalla de 10 pulgadas", "4 GB de RAM", "Almacenamiento de 64 GB"],
+                caracteristicas: ["Compatible con stylus", "Batería de 12 horas", "Conectividad LTE"],
+                especificaciones: ["RAM: 4 GB", "Peso: 500 g", "Conectividad: LTE, Wi-Fi"]
+            }
+        ];
+
+        for (var i = 0; i < listaProductos.length; i++) {
+            var prod = listaProductos[i];
+            var fila = crearElemento("tr");
+
+            var tdNombre = crearElementoTexto("strong", prod.nombre);
+            var tdNombreCelda = crearElemento("td");
+            adicionarElementoAContenedor(tdNombreCelda, tdNombre);
+            adicionarElementoAContenedor(fila, tdNombreCelda);
+
+            var tdImg = crearElemento("td");
+            var img = crearElementoImagen(prod.imagenUrl, prod.nombre);
+            img.setAttribute("width", "100");
+            img.setAttribute("height", "100");
+            adicionarElementoAContenedor(tdImg, img);
+            adicionarElementoAContenedor(fila, tdImg);
+
+            var tdDesc = crearElemento("td");
+            var pDesc = crearElementoTexto("p", prod.descPrincipal);
+            adicionarElementoAContenedor(tdDesc, pDesc);
+            var ulDesc = crearElemento("ul");
+            for (var j = 0; j < prod.descItems.length; j++) {
+                var li = crearElementoTexto("li", prod.descItems[j]);
+                adicionarElementoAContenedor(ulDesc, li);
+            }
+            adicionarElementoAContenedor(tdDesc, ulDesc);
+            adicionarElementoAContenedor(fila, tdDesc);
+
+            var tdCaract = crearElemento("td");
+            var olCaract = crearElemento("ol");
+            for (var k = 0; k < prod.caracteristicas.length; k++) {
+                var liCaract = crearElementoTexto("li", prod.caracteristicas[k]);
+                adicionarElementoAContenedor(olCaract, liCaract);
+            }
+            adicionarElementoAContenedor(tdCaract, olCaract);
+            adicionarElementoAContenedor(fila, tdCaract);
+
+            var tdEspec = crearElemento("td");
+            for (var m = 0; m < prod.especificaciones.length; m++) {
+                var pEspec = crearElementoTexto("p", prod.especificaciones[m]);
+                adicionarElementoAContenedor(tdEspec, pEspec);
+            }
+            adicionarElementoAContenedor(fila, tdEspec);
+
+            adicionarElementoAContenedor(tabla, fila);
+        }
+
+        adicionarElementoABODY(tabla);
+
+
+
+
+
+        var pRetorno = crearElemento("p");
+        adicionarElementoAContenedor(pRetorno, crearElementoLink("Volver al inicio", "../index.html"));
+        adicionarElementoABODY(pRetorno);
+    </script>
+</body>
+</html>
+    </script>
+</body>
+</html>

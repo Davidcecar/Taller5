@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="tabla de imagenes">
+    <meta name="Author" content="David Esteban Arrieta Fernandez">
+    <script src="../js/utilidades.js"></script>
+    <title>pagina 2</title>
+</head>
+<body>
+    <script>
+        var nav = crearElemento("nav");
+        nav.classList.add("flexContainer");
+        
+        var opciones = [" Opción 1 | ", " Opción 2 | ", " Opción 3 | ", " Opción 4 | ", " Opción 5 | ", " Opción 6"];
+        for (var i = 0; i < opciones.length; i++) {
+            var linkMenu = crearElementoLink(opciones[i], "#");
+            adicionarElementoAContenedor(nav, linkMenu);
+        }
+        adicionarElementoABODY(nav);
+
+        var tablaLayout = crearElemento("table");
+        tablaLayout.setAttribute("border", "0");
+        tablaLayout.setAttribute("width", "100%");
+        tablaLayout.setAttribute("cellpadding", "10");
+        
+        var filaPrincipal = crearElemento("tr");
+
+        var tdIzquierdo = crearElemento("td");
+        tdIzquierdo.setAttribute("width", "35%");
+        tdIzquierdo.setAttribute("style", "vertical-align: top;");
+        
+        var divGrupo = crearElemento("div");
+        divGrupo.setAttribute("style", "border: 1px solid black; padding: 10px;");
+        
+        var labelGrupo = crearElementoTexto("strong", "Group Name");
+        adicionarElementoAContenedor(divGrupo, labelGrupo);
+        
+        var imgGrande = crearElementoImagen("../img/img2.jpg");
+        imgGrande.setAttribute("style", "display: block; margin: 10px 0; width: 100%;");
+        adicionarElementoAContenedor(divGrupo, imgGrande);
+        
+        var textoLorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
+        for (var i = 0; i < 3; i++) {
+            var pLorem = crearElementoTexto("p", textoLorem);
+            adicionarElementoAContenedor(divGrupo, pLorem);
+        }
+        adicionarElementoAContenedor(tdIzquierdo, divGrupo);
+        adicionarElementoAContenedor(filaPrincipal, tdIzquierdo);
+
+        var tdCentro = crearElemento("td");
+        tdCentro.setAttribute("width", "45%");
+        tdCentro.setAttribute("style", "vertical-align: top;");
+        
+        var divTopGris = crearElemento("div");
+        divTopGris.classList.add("flexContainer");
+        for (var i = 0; i < 2; i++) {
+            var bloqueGris = crearElemento("div");
+            bloqueGris.setAttribute("style", "background-color: white; height: 40px; width: 48%; margin: 1%;");
+            adicionarElementoAContenedor(divTopGris, bloqueGris);
+        }
+        adicionarElementoAContenedor(tdCentro, divTopGris);
+        
+        var imgMediana = crearElementoImagen("../img/img1.jpg");
+        imgMediana.setAttribute("style", "display: block; margin: 10px auto; width: 100%;");
+        adicionarElementoAContenedor(tdCentro, imgMediana);
+        
+        var pCentro = crearElementoTexto("p", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.");
+        adicionarElementoAContenedor(tdCentro, pCentro);
+        
+        var divBottomGris = crearElemento("div");
+        divBottomGris.classList.add("flexContainer");
+        for (var i = 0; i < 2; i++) {
+            var bloqueGrisB = crearElemento("div");
+            bloqueGrisB.setAttribute("style", "background-color:  height: 40px; width: 48%; margin: 1%;");
+            adicionarElementoAContenedor(divBottomGris, bloqueGrisB);
+        }
+        adicionarElementoAContenedor(tdCentro, divBottomGris);
+        adicionarElementoAContenedor(filaPrincipal, tdCentro);
+
+        var tdDerecho = crearElemento("td");
+        tdDerecho.setAttribute("width", "20%");
+        tdDerecho.setAttribute("style", "vertical-align: top;");
+        
+        for (var i = 0; i < 5; i++) {
+    var num = 3 + i; 
+    var img = crearElementoImagen("../img/img" + num + ".jpg");
+    
+    
+    img.setAttribute("width", "150px");
+    img.setAttribute("height", "100px");
+    
+    img.setAttribute("style", "display: block; margin-bottom: 10px; width: 100%;");
+    adicionarElementoAContenedor(tdDerecho, img);
+}
+adicionarElementoAContenedor(filaPrincipal, tdDerecho);
+
+        adicionarElementoAContenedor(tablaLayout, filaPrincipal);
+        adicionarElementoABODY(tablaLayout);
+
+
+
+
+        var pRetorno = crearElemento("p");
+        adicionarElementoAContenedor(pRetorno, crearElementoLink("Volver al inicio", "../index.html"));
+        adicionarElementoABODY(pRetorno);
+    </script>
+</body>
+</html>
+    </script>
+</body>
+</html>

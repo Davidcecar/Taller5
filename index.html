@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content="Pagina principal">
+    <meta name="Author" content="David Esteban Arrieta Fernandez">
+    <script src="js/utilidades.js"></script>
+    <title>Pagina principal</title>
+</head>
+<body>
+    <script>
+        adicionarElementoABODY(crearElementoTexto("h1", "Menú Principal"));
+
+        var ul = crearElemento("ul");
+        var paginas = ["Paginas/pagina1.html", "Paginas/pagina2.html", "Paginas/pagina3.html"];
+        var textos = ["Ejemplo Tablas # 1", "Ejemplo Tablas # 2", "Ejemplo Tablas # 3"];
+
+        for (var i = 0; i < paginas.length; i++) {
+            var li = crearElemento("li");
+            adicionarElementoAContenedor(li, crearElementoLink(textos[i], paginas[i]));
+            adicionarElementoAContenedor(ul, li);
+        }
+
+        adicionarElementoABODY(ul);
+    </script>
+</body>
+</html>

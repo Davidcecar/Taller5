@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tabla de horario">
+    <meta name="Author" content="David Esteban Arrieta Fernandez">
+    <script src="../js/utilidades.js"></script>
+    <title>pagina 1</title>
+</head>
+<body>
+    <script>
+        var h1 = crearElementoTexto("h1", "Horario del evento (3 Dias)");
+        h1.classList.add("titulo");
+        adicionarElementoABODY(h1);
+
+        var tabla = crearElemento("table");
+        tabla.setAttribute("border", "1");
+        tabla.setAttribute("cellpadding", "10");
+        tabla.setAttribute("cellspacing", "0");
+        tabla.setAttribute("width", "100%");
+
+        var filaCabecera = crearElemento("tr");
+        var horas = ["Día", "8:00 - 9:00", "9:00 - 10:00", "10:00 - 11:00", "11:00 - 12:00", "12:00 - 13:00", "13:00 - 14:00", "14:00 - 15:00"];
+        for (var i = 0; i < horas.length; i++) {
+            var th = crearElementoTexto("th", horas[i]);
+            adicionarElementoAContenedor(filaCabecera, th);
+        }
+        adicionarElementoAContenedor(tabla, filaCabecera);
+
+        var filaLunes1 = crearElemento("tr");
+        var thLunes = crearElementoTexto("th", "lunes");
+        thLunes.setAttribute("rowspan", "2");
+        adicionarElementoAContenedor(filaLunes1, thLunes);
+
+        var tdApertura = crearElementoTexto("td", "sesion de apertura");
+        tdApertura.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaLunes1, tdApertura);
+
+        var tdDescansoL = crearElementoTexto("td", "descanso");
+        adicionarElementoAContenedor(filaLunes1, tdDescansoL);
+
+        var tdCharlaA = crearElementoTexto("td", "charla tecnica A");
+        tdCharlaA.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaLunes1, tdCharlaA);
+
+        var tdAlmuerzoL = crearElementoTexto("td", "almuerzo");
+        tdAlmuerzoL.setAttribute("rowspan", "2");
+        adicionarElementoAContenedor(filaLunes1, tdAlmuerzoL);
+
+        var tdTallerP = crearElementoTexto("td", "taller practico");
+        adicionarElementoAContenedor(filaLunes1, tdTallerP);
+        adicionarElementoAContenedor(tabla, filaLunes1);
+
+        var filaLunes2 = crearElemento("tr");
+        var tdPanelL = crearElementoTexto("td", "panel de discusión");
+        tdPanelL.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaLunes2, tdPanelL);
+
+        var tdNetL = crearElementoTexto("td", "Networking");
+        adicionarElementoAContenedor(filaLunes2, tdNetL);
+
+        var tdCharlaB = crearElementoTexto("td", "charla tecnica B");
+        tdCharlaB.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaLunes2, tdCharlaB);
+
+        var tdVacioL = crearElemento("td");
+        adicionarElementoAContenedor(filaLunes2, tdVacioL);
+        adicionarElementoAContenedor(tabla, filaLunes2);
+
+        var filaMartes1 = crearElemento("tr");
+        var thMartes = crearElementoTexto("th", "martes");
+        thMartes.setAttribute("rowspan", "3");
+        adicionarElementoAContenedor(filaMartes1, thMartes);
+
+        var tdRegistro = crearElementoTexto("td", "registro");
+        adicionarElementoAContenedor(filaMartes1, tdRegistro);
+
+        var tdKeynote = crearElementoTexto("td", "keynote");
+        tdKeynote.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaMartes1, tdKeynote);
+
+        var tdDescansoM = crearElementoTexto("td", "descanso");
+        adicionarElementoAContenedor(filaMartes1, tdDescansoM);
+
+        var tdCharlaC = crearElementoTexto("td", "charla tecnica C");
+        tdCharlaC.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaMartes1, tdCharlaC);
+
+        var tdMesa = crearElementoTexto("td", "mesa redonda");
+        adicionarElementoAContenedor(filaMartes1, tdMesa);
+        adicionarElementoAContenedor(tabla, filaMartes1);
+
+        var filaMartes2 = crearElemento("tr");
+        var tdTallerA = crearElementoTexto("td", "taller asvanzado");
+        tdTallerA.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaMartes2, tdTallerA);
+
+        var tdNetM = crearElementoTexto("td", "Networking");
+        tdNetM.setAttribute("rowspan", "2");
+        adicionarElementoAContenedor(filaMartes2, tdNetM);
+
+        var tdCharlaD = crearElementoTexto("td", "charla tecnica D");
+        tdCharlaD.setAttribute("colspan", "2");
+        tdCharlaD.setAttribute("rowspan", "2");
+        adicionarElementoAContenedor(filaMartes2, tdCharlaD);
+
+        var tdExhibicion = crearElementoTexto("td", "exhibición");
+        tdExhibicion.setAttribute("colspan", "2");
+        tdExhibicion.setAttribute("rowspan", "2");
+        adicionarElementoAContenedor(filaMartes2, tdExhibicion);
+        adicionarElementoAContenedor(tabla, filaMartes2);
+
+        var filaMartes3 = crearElemento("tr");
+        var tdCharlaE = crearElementoTexto("td", "charla tecnica E");
+        tdCharlaE.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaMartes3, tdCharlaE);
+        adicionarElementoAContenedor(tabla, filaMartes3);
+
+        var filaMiercoles1 = crearElemento("tr");
+        var thMiercoles = crearElementoTexto("th", "miercoles");
+        thMiercoles.setAttribute("rowspan", "3");
+        adicionarElementoAContenedor(filaMiercoles1, thMiercoles);
+
+        var tdDesayuno = crearElementoTexto("td", "desayuno de negocios");
+        tdDesayuno.setAttribute("colspan", "2");
+        tdDesayuno.setAttribute("rowspan", "3");
+        adicionarElementoAContenedor(filaMiercoles1, tdDesayuno);
+
+        var tdDescansoMi = crearElementoTexto("td", "descanso");
+        adicionarElementoAContenedor(filaMiercoles1, tdDescansoMi);
+
+        var tdCharlaF = crearElementoTexto("td", "charla tecnica F");
+        tdCharlaF.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaMiercoles1, tdCharlaF);
+
+        var tdAlmuerzoMi = crearElementoTexto("td", "almuerzo");
+        tdAlmuerzoMi.setAttribute("rowspan", "3");
+        adicionarElementoAContenedor(filaMiercoles1, tdAlmuerzoMi);
+
+        var tdConferencia = crearElementoTexto("td", "conferencia de cierre");
+        adicionarElementoAContenedor(filaMiercoles1, tdConferencia);
+        adicionarElementoAContenedor(tabla, filaMiercoles1);
+
+        var filaMiercoles2 = crearElemento("tr");
+        var tdPanelMi = crearElementoTexto("td", "panel de discusión");
+        adicionarElementoAContenedor(filaMiercoles2, tdPanelMi);
+
+        var tdTallerFinal = crearElementoTexto("td", "taller final");
+        tdTallerFinal.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaMiercoles2, tdTallerFinal);
+
+        var tdNetMi = crearElementoTexto("td", "Networking");
+        adicionarElementoAContenedor(filaMiercoles2, tdNetMi);
+        adicionarElementoAContenedor(tabla, filaMiercoles2);
+
+        var filaMiercoles3 = crearElemento("tr");
+        var tdPremios = crearElementoTexto("td", "Entrega de premios");
+        adicionarElementoAContenedor(filaMiercoles3, tdPremios);
+
+        var tdVacioMi1 = crearElemento("td");
+        tdVacioMi1.setAttribute("colspan", "2");
+        adicionarElementoAContenedor(filaMiercoles3, tdVacioMi1);
+
+        var tdVacioMi2 = crearElemento("td");
+        adicionarElementoAContenedor(filaMiercoles3, tdVacioMi2);
+        adicionarElementoAContenedor(tabla, filaMiercoles3);
+
+        adicionarElementoABODY(tabla);
+
+
+
+
+
+
+        var pRetorno = crearElemento("p");
+        adicionarElementoAContenedor(pRetorno, crearElementoLink("Volver al inicio", "../index.html"));
+        adicionarElementoABODY(pRetorno);
+    </script>
+</body>
+</html>
+    </script>
+</body>
+</html>
